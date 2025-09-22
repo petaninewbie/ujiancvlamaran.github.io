@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Praktek: Format Surat Lamaran dan Riwayat Hidup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .message-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            color: white;
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .message-box.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="container p-4">
+        <div class="card">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Modul Praktek: Format Surat Lamaran dan Riwayat Hidup</h1>
+            <div class="prose max-w-none text-gray-700 mb-8">
+                <p class="text-lg">Selamat datang di modul praktek. Dalam modul ini, Anda akan belajar membuat surat lamaran dan riwayat hidup berdasarkan soal cerita. Perhatikan baik-baik instruksi di bawah ini:</p>
+                <h2 class="text-2xl font-semibold mt-6 mb-2">Soal Cerita</h2>
+                <p>Anda diminta untuk membuat surat lamaran kerja dan riwayat hidup. Untuk menentukan profil pelamar, Anda akan memasukkan <strong>Nomor Absensi</strong> pada kolom di bawah. Angka tersebut akan menentukan profil pelamar berdasarkan ganjil atau genapnya.</p>
+                <ul class="list-disc list-inside space-y-2 mt-4 ml-4">
+                    <li><strong>Jika angka yang Anda masukkan GENAP:</strong> Pelamar adalah seorang pria atau wanita fresh graduate dari SMK Negeri 4 Jakarta.</li>
+                    <li><strong>Jika angka yang Anda masukkan GANJIL:</strong> Pelamar adalah seorang pria atau wanita yang memiliki pengalaman kerja 5 tahun di perusahaan IKEA.</li>
+                </ul>
+                <p class="mt-4">Lengkapi informasi yang dibutuhkan dan klik tombol "Generate" untuk melihat hasilnya.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 mb-8">
+                <input id="nomorInput" type="number" placeholder="Masukkan angka ganjil/genap" class="flex-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input id="namaInput" type="text" placeholder="Nama Pelamar" class="flex-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ring-blue-500">
+                <select id="genderSelect" class="p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="pria">Pria</option>
+                    <option value="wanita">Wanita</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                <button onclick="generateDocuments()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-md transition duration-300 ease-in-out transform hover:scale-105">Generate Dokumen</button>
+                <a href="https://forms.gle/TNHmYtaMJf2D63RX8" target="_blank" class="w-full text-center bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-md transition duration-300 ease-in-out transform hover:scale-105">
+                    Upload CV dan Lamaran
+                </a>
+            </div>
+
+            <div id="output" class="mt-8 space-y-8"></div>
+        </div>
+    </div>
+    
+    <div id="messageBox" class="message-box"></div>
+
+    <script>
+        // Use a simple message box instead of alert()
+        function showMessage(message, type = 'success') {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.className = `message-box show ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 3000);
+        }
+
+        function generateDocuments() {
+            const nomor = parseInt(document.getElementById('nomorInput').value);
+            const nama = document.getElementById('namaInput').value;
+            const gender = document.getElementById('genderSelect').value;
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = '';
+
+            if (isNaN(nomor) || !nama) {
+                showMessage("Mohon lengkapi semua data.", "error");
+                return;
+            }
+
+            let suratLamaran, riwayatHidup;
+
+            const profil = nomor % 2 === 0 ? "freshgraduate" : "berpengalaman";
+
+            if (profil === "freshgraduate") {
+                suratLamaran = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Surat Lamaran Kerja</h2>
+                    <div class="p-6 border border-gray-200 rounded-lg bg-gray-50">
+                        <p class="mb-4">Jakarta, ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</p>
+                        <p class="mb-2">Kepada Yth.,</p>
+                        <p class="mb-2">Bapak/Ibu Pimpinan</p>
+                        <p class="mb-4">HRD [Nama Perusahaan]</p>
+                        <p class="mb-6">Perihal: Permohonan Lamaran Kerja</p>
+                        <p class="mb-4">Dengan hormat,</p>
+                        <p class="mb-4">Berdasarkan informasi yang saya peroleh, perusahaan Bapak/Ibu sedang membuka lowongan pekerjaan. Dengan surat ini, saya, yang bertanda tangan di bawah ini:</p>
+                        <ul class="list-none mb-4 space-y-1">
+                            <li>Nama: ${nama}</li>
+                            <li>Tempat/Tanggal Lahir: Jakarta, [Tanggal Lahir]</li>
+                            <li>Alamat: Jakarta</li>
+                            <li>Pendidikan: Fresh Graduate SMK Negeri 4 Jakarta</li>
+                        </ul>
+                        <p class="mb-4">Dengan ini mengajukan permohonan untuk bergabung dengan perusahaan Bapak/Ibu sebagai [Posisi yang dilamar]. Sebagai seorang fresh graduate dari SMK Negeri 4 Jakarta, saya memiliki semangat tinggi untuk belajar dan berkontribusi secara maksimal bagi kemajuan perusahaan.</p>
+                        <p class="mb-4">Sebagai bahan pertimbangan, saya lampirkan dokumen berikut:</p>
+                        <ul class="list-disc list-inside mb-4 ml-4">
+                            <li>Daftar Riwayat Hidup</li>
+                            <li>Fotokopi Ijazah SMK</li>
+                            <li>Fotokopi KTP</li>
+                            <li>Pas Foto Terbaru</li>
+                        </ul>
+                        <p class="mb-4">Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahapan seleksi selanjutnya. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</p>
+                        <p class="mt-8">Hormat saya,</p>
+                        <br><br><br>
+                        <p class="font-bold">${nama}</p>
+                    </div>
+                `;
+                riwayatHidup = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Riwayat Hidup</h2>
+                    <div class="p-6 border border-gray-200 rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-semibold mb-4">Data Pribadi</h3>
+                        <ul class="list-none mb-6 space-y-1">
+                            <li>Nama Lengkap: ${nama}</li>
+                            <li>Jenis Kelamin: ${gender === 'pria' ? 'Laki-laki' : 'Perempuan'}</li>
+                            <li>Tempat, Tanggal Lahir: Jakarta, [Tanggal Lahir]</li>
+                            <li>Kewarganegaraan: Indonesia</li>
+                            <li>Agama: [Agama]</li>
+                            <li>Alamat: Jakarta</li>
+                            <li>Telepon: [Nomor Telepon]</li>
+                            <li>Email: [Alamat Email]</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mb-4">Pendidikan Formal</h3>
+                        <ul class="list-disc list-inside mb-6 ml-4">
+                            <li>[Tahun] - [Tahun]: Sekolah Menengah Kejuruan (SMK) Negeri 4 Jakarta</li>
+                            <li>[Tahun] - [Tahun]: Sekolah Menengah Pertama (SMP) [Nama SMP]</li>
+                            <li>[Tahun] - [Tahun]: Sekolah Dasar (SD) [Nama SD]</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mb-4">Kemampuan</h3>
+                        <ul class="list-disc list-inside mb-6 ml-4">
+                            <li>[Contoh: Mengoperasikan Microsoft Office (Word, Excel, PowerPoint)]</li>
+                            <li>[Contoh: Mampu bekerja dalam tim]</li>
+                            <li>[Contoh: Menguasai dasar-dasar [jurusan SMK, misal: Teknik Komputer dan Jaringan]]</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mb-4">Informasi Tambahan</h3>
+                        <p>Saya seorang fresh graduate yang bersemangat, memiliki motivasi tinggi, dan siap belajar hal-hal baru untuk kemajuan karir dan perusahaan.</p>
+                    </div>
+                `;
+            } else { // Berpengalaman
+                suratLamaran = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Surat Lamaran Kerja</h2>
+                    <div class="p-6 border border-gray-200 rounded-lg bg-gray-50">
+                        <p class="mb-4">Jakarta, ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</p>
+                        <p class="mb-2">Kepada Yth.,</p>
+                        <p class="mb-2">Bapak/Ibu Pimpinan</p>
+                        <p class="mb-4">HRD [Nama Perusahaan]</p>
+                        <p class="mb-6">Perihal: Permohonan Lamaran Kerja</p>
+                        <p class="mb-4">Dengan hormat,</p>
+                        <p class="mb-4">Berdasarkan informasi yang saya peroleh, perusahaan Bapak/Ibu sedang membuka lowongan pekerjaan. Dengan surat ini, saya, yang bertanda tangan di bawah ini:</p>
+                        <ul class="list-none mb-4 space-y-1">
+                            <li>Nama: ${nama}</li>
+                            <li>Tempat/Tanggal Lahir: Jakarta, [Tanggal Lahir]</li>
+                            <li>Alamat: Jakarta</li>
+                            <li>Pengalaman Kerja: 5 tahun di IKEA</li>
+                        </ul>
+                        <p class="mb-4">Dengan ini mengajukan permohonan untuk mengisi posisi [Posisi yang dilamar]. Dengan pengalaman kerja selama 5 tahun di perusahaan IKEA, saya yakin dapat membawa keterampilan dan pengetahuan yang relevan untuk berkontribusi pada kesuksesan perusahaan Bapak/Ibu.</p>
+                        <p class="mb-4">Selama berkarir di IKEA, saya bertanggung jawab dalam [Deskripsikan pengalaman kerja]. Saya terbiasa bekerja di lingkungan yang dinamis dan berorientasi pada target.</p>
+                        <p class="mb-4">Sebagai bahan pertimbangan, saya lampirkan dokumen berikut:</p>
+                        <ul class="list-disc list-inside mb-4 ml-4">
+                            <li>Daftar Riwayat Hidup</li>
+                            <li>Fotokopi Ijazah</li>
+                            <li>Sertifikat dan Dokumen pendukung lainnya</li>
+                            <li>Pas Foto Terbaru</li>
+                        </ul>
+                        <p class="mb-4">Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahapan seleksi selanjutnya. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</p>
+                        <p class="mt-8">Hormat saya,</p>
+                        <br><br><br>
+                        <p class="font-bold">${nama}</p>
+                    </div>
+                `;
+                riwayatHidup = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Riwayat Hidup</h2>
+                    <div class="p-6 border border-gray-200 rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-semibold mb-4">Data Pribadi</h3>
+                        <ul class="list-none mb-6 space-y-1">
+                            <li>Nama Lengkap: ${nama}</li>
+                            <li>Jenis Kelamin: ${gender === 'pria' ? 'Laki-laki' : 'Perempuan'}</li>
+                            <li>Tempat, Tanggal Lahir: Jakarta, [Tanggal Lahir]</li>
+                            <li>Kewarganegaraan: Indonesia</li>
+                            <li>Agama: [Agama]</li>
+                            <li>Alamat: Jakarta</li>
+                            <li>Telepon: [Nomor Telepon]</li>
+                            <li>Email: [Alamat Email]</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mb-4">Riwayat Pendidikan</h3>
+                        <ul class="list-disc list-inside mb-6 ml-4">
+                            <li>[Tahun] - [Tahun]: [Nama Universitas/Sekolah], Jurusan [Jurusan]</li>
+                            <li>[Tahun] - [Tahun]: Sekolah Menengah Atas (SMA) [Nama SMA]</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mb-4">Pengalaman Kerja</h3>
+                        <ul class="list-disc list-inside mb-6 ml-4">
+                            <li><strong>[Tahun Mulai] - [Tahun Selesai]:</strong> [Nama Posisi], IKEA</li>
+                            <ul class="list-circle list-inside ml-8 mt-2 space-y-1">
+                                <li>Bertanggung jawab dalam [Deskripsikan Tanggung Jawab 1]</li>
+                                <li>Mencapai target [Deskripsikan Pencapaian 1]</li>
+                                <li>Terlibat dalam [Deskripsikan Proyek 1]</li>
+                            </ul>
+                            <li><strong>[Tahun Mulai] - [Tahun Selesai]:</strong> [Nama Posisi], [Nama Perusahaan Sebelumnya]</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mb-4">Kemampuan</h3>
+                        <ul class="list-disc list-inside mb-6 ml-4">
+                            <li>[Contoh: Komunikasi efektif]</li>
+                            <li>[Contoh: Manajemen proyek]</li>
+                            <li>[Contoh: Penguasaan software [Nama Software]]</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            outputDiv.innerHTML = `
+                <div class="prose max-w-none">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">${suratLamaran}</div>
+                    <div class="mt-8 bg-blue-50 p-6 rounded-xl border border-blue-200">${riwayatHidup}</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
